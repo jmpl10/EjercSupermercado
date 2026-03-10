@@ -19,6 +19,13 @@ public class Fecha {
         mes=c.get(GregorianCalendar.MONTH)+1;
         ano=c.get(GregorianCalendar.YEAR);
     }
+    void anadirDias(int dias){
+        Calendar c= GregorianCalendar.getInstance();
+        c.add(GregorianCalendar.DAY_OF_MONTH, dias);
+        dia=c.get(GregorianCalendar.DAY_OF_MONTH);
+        mes=c.get(GregorianCalendar.MONTH)+1;
+        ano=c.get(GregorianCalendar.YEAR);
+    }
 
     public String toString (){
         return dia + "/" + mes + "/" + ano;
@@ -36,6 +43,10 @@ public class Fecha {
       System.out.println(f);
       int difDias=f.diferenciaEnDias(new Fecha (22,2,2026));
       System.out.println("dif dias:"+difDias);
+
+   Fecha fh= new Fecha();
+   fh.anadirDias(30);
+   System.out.println(fh);
 
     }
 

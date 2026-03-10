@@ -8,12 +8,14 @@ import java.util.Objects;
 public class Producto {
     String nombre;
     double precio;
+    int stock;
     double descuentoEnOferta;
     boolean enOferta;
-    Producto (String nombre, double precio, double descuentoEnOferta){
+    public Producto (String nombre, double precio, int stock){
         this.nombre=nombre;
         this.precio=precio;
-        this.descuentoEnOferta=descuentoEnOferta;
+        this.stock=stock;
+        this.descuentoEnOferta=10;
         enOferta=false;
     }
     double getPrecioOferta(){

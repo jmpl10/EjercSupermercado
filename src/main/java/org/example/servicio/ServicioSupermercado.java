@@ -1,8 +1,11 @@
 package org.example.servicio;
 
+import org.example.Comunes;
 import org.example.DAO.*;
+import org.example.modelo.Administrador;
 import org.example.modelo.Cliente;
 import org.example.modelo.Producto;
+import org.example.modelo.ProductoCaducable;
 
 import java.util.List;
 
@@ -29,7 +32,22 @@ public class ServicioSupermercado {
             throw new Exception ("No hay clientes");
         return daoCliente.getClientes();
     }
-    public List <Producto> getProductos(){
-        return daoProducto.getProductos();
+    public String getProductos(){
+        String nombresProductos="";
+        for (Producto p: daoProducto.getProductos())
+            if (p instanceof ProductoCaducable)
+              nombresProductos+="C-"+p.getNombre()+"\n ";
+            else
+              nombresProductos+="N-"+p.getNombre()+"\n ";
+        return nombresProductos;
+    }
+    public boolean validarAdministrador( String nombre, String password){
+        Administrador admin= new Administrador(Comunes.NOMADMINISTRADOR, Comunes.PASSADMINISTRADOR);
+        return admin.getNombre().equals(nombre) && admin.getContrasena().equals(password);
+    }
+
+    public void anadirProducto(Producto p) {
+        daoProducto.anadirProducto(p);
+
     }
 }

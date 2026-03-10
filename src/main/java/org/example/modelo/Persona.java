@@ -8,4 +8,8 @@ import lombok.NoArgsConstructor;
 public class Persona {
     String nombre;
     String contrasena;
+    Persona(String nombre, String contrasena){
+        this.nombre=nombre;
+        this.contrasena=contrasena;
+    }
 }
